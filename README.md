@@ -8,7 +8,7 @@ Managing drug inventory is a real supply-chain problem: order too little and pat
 
 ## Dataset
 
-[Pharma Sales Data](https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data) (Kaggle) — six years (2014–2019) of daily sales across 8 ATC (Anatomical Therapeutic Chemical) drug categories:
+[Pharma Sales Data](https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data) (Kaggle) - six years (2014–2019) of daily sales across 8 ATC (Anatomical Therapeutic Chemical) drug categories:
 
 | Code | Category |
 |------|----------|
@@ -25,12 +25,12 @@ This dataset has also been used in published forecasting research comparing ARIM
 
 ## Methodology
 
-1. **EDA** — checked data completeness, visualized per-category trends, and confirmed weekly seasonality via both a weekday-average groupby and formal seasonal decomposition.
-2. **Baseline** — a naive 7-day moving average, used as the minimum bar any real model needs to clear.
-3. **SARIMA** — a seasonal statistical model (weekly seasonal period), tested at multiple forecast horizons.
-4. **XGBoost** — gradient-boosted trees using engineered lag (1/7/14-day), rolling mean/std, and calendar (weekday, month) features.
-5. **Per-category model selection** — rather than forcing one model on every category, the better-performing model (by MAE) was selected per category.
-6. **Reorder logic** — predicted daily demand is compared against current stock to flag categories needing restock within a configurable safety-stock window.
+1. **EDA** - checked data completeness, visualized per-category trends, and confirmed weekly seasonality via both a weekday-average groupby and formal seasonal decomposition.
+2. **Baseline** - a naive 7-day moving average, used as the minimum bar any real model needs to clear.
+3. **SARIMA** - a seasonal statistical model (weekly seasonal period), tested at multiple forecast horizons.
+4. **XGBoost** - gradient-boosted trees using engineered lag (1/7/14-day), rolling mean/std, and calendar (weekday, month) features.
+5. **Per-category model selection** - rather than forcing one model on every category, the better-performing model (by MAE) was selected per category.
+6. **Reorder logic** - predicted daily demand is compared against current stock to flag categories needing restock within a configurable safety-stock window.
 
 ## Honest findings
 
